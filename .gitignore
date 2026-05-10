@@ -1,0 +1,35 @@
+# Godot 4 specific
+.godot/
+*.translation
+
+# System / IDE
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Build artifacts
+exports/
+builds/
+*.exe
+*.dmg
+*.app
+*.pck
+*.x86_64
+
+# Local config / secrets
+.env
+.env.local
+*.local
+
+# Python (for tools/ dir later)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Aseprite working files (export PNG, do not commit .aseprite session backups)
+*.aseprite-recover

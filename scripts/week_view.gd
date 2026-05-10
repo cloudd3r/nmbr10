@@ -53,9 +53,12 @@ func _build_location_buttons() -> void:
 		locations_grid.add_child(btn)
 
 func _on_location_pressed(loc_id: String, loc_name: String) -> void:
-	# Month 2 will open an activity submenu (3 activities per location).
-	# Month 1 just logs the entry to verify the routing pipeline.
-	_append_log("Visited %s (%s) — activities arrive in Month 2." % [loc_name, loc_id])
+	# Training Ground is the first fully-implemented location (vertical slice).
+	# Other five locations stay stubbed to a log line until later milestones.
+	if loc_id == "training":
+		get_tree().change_scene_to_file("res://scenes/training_ground.tscn")
+		return
+	_append_log("Visited %s (%s) — activities arrive in a later milestone." % [loc_name, loc_id])
 
 func _on_next_slot_pressed() -> void:
 	GameState.advance_slot()

@@ -1,0 +1,218 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/training_ground.gd" id="1_training"]
+[ext_resource type="Texture2D" path="res://assets/art/grass_tile.png" id="2_grass"]
+[ext_resource type="Texture2D" path="res://assets/art/player.png" id="3_player"]
+[ext_resource type="Texture2D" path="res://assets/art/coach.png" id="4_coach"]
+[ext_resource type="Texture2D" path="res://assets/art/goal.png" id="5_goal"]
+[ext_resource type="Texture2D" path="res://assets/art/cone.png" id="6_cone"]
+[ext_resource type="Texture2D" path="res://assets/art/ball.png" id="7_ball"]
+
+[node name="TrainingGround" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_training")
+
+[node name="SkyBackground" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.121569, 0.0784314, 0.0470588, 1)
+
+[node name="Pitch" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 0.0
+offset_top = 150.0
+offset_right = 1920.0
+offset_bottom = 830.0
+texture = ExtResource("2_grass")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Goal" type="TextureRect" parent="Pitch"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 576.0
+offset_top = 30.0
+offset_right = 1344.0
+offset_bottom = 286.0
+texture = ExtResource("5_goal")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cone1" type="TextureRect" parent="Pitch"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 540.0
+offset_top = 380.0
+offset_right = 604.0
+offset_bottom = 476.0
+texture = ExtResource("6_cone")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cone2" type="TextureRect" parent="Pitch"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 928.0
+offset_top = 380.0
+offset_right = 992.0
+offset_bottom = 476.0
+texture = ExtResource("6_cone")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cone3" type="TextureRect" parent="Pitch"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 1500.0
+offset_top = 380.0
+offset_right = 1564.0
+offset_bottom = 476.0
+texture = ExtResource("6_cone")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Player" type="TextureRect" parent="Pitch"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 600.0
+offset_top = 280.0
+offset_right = 792.0
+offset_bottom = 600.0
+texture = ExtResource("3_player")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Ball" type="TextureRect" parent="Pitch"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 800.0
+offset_top = 540.0
+offset_right = 880.0
+offset_bottom = 620.0
+texture = ExtResource("7_ball")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Coach" type="TextureRect" parent="Pitch"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 1200.0
+offset_top = 280.0
+offset_right = 1392.0
+offset_bottom = 600.0
+texture = ExtResource("4_coach")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LocationLabel" type="Label" parent="Pitch"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 12.0
+offset_right = 800.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0.957, 0.91, 0.816, 1)
+theme_override_font_sizes/font_size = 28
+text = "Training Ground"
+
+[node name="TopBar" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 24.0
+offset_right = 1888.0
+offset_bottom = 138.0
+
+[node name="NameLabel" type="Label" parent="TopBar"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 12.0
+offset_right = 800.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0.91, 0.608, 0.353, 1)
+theme_override_font_sizes/font_size = 32
+text = "Player (AM, age 22)"
+
+[node name="CalendarLabel" type="Label" parent="TopBar"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 60.0
+offset_right = 1200.0
+offset_bottom = 100.0
+theme_override_colors/font_color = Color(0.957, 0.91, 0.816, 1)
+theme_override_font_sizes/font_size = 22
+text = "Week 1 / Mon / Morning — Pre-season"
+
+[node name="StatsLabel" type="Label" parent="TopBar"]
+layout_mode = 0
+offset_left = 800.0
+offset_top = 12.0
+offset_right = 1820.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0.847, 0.737, 0.514, 1)
+theme_override_font_sizes/font_size = 26
+text = "Energy 100   Mood 75   Form 70   OVR 67.0   €5000"
+horizontal_alignment = 2
+
+[node name="DialoguePanel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 480.0
+offset_top = 850.0
+offset_right = 1620.0
+offset_bottom = 1040.0
+
+[node name="DialogueTitle" type="Label" parent="DialoguePanel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 12.0
+offset_right = 600.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.91, 0.608, 0.353, 1)
+theme_override_font_sizes/font_size = 22
+text = "Coach Stephen Walsh  —  affinity 40 / 100"
+
+[node name="DialogueLabel" type="Label" parent="DialoguePanel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 56.0
+offset_right = 1116.0
+offset_bottom = 178.0
+theme_override_colors/font_color = Color(0.957, 0.91, 0.816, 1)
+theme_override_font_sizes/font_size = 24
+text = "Walsh: \"Right, Carter — let's see what you've got today.\""
+autowrap_mode = 2
+
+[node name="ResultLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 850.0
+offset_right = 460.0
+offset_bottom = 950.0
+theme_override_colors/font_color = Color(0.847, 0.737, 0.514, 1)
+theme_override_font_sizes/font_size = 20
+text = ""
+autowrap_mode = 2
+
+[node name="StandardTrainingButton" type="Button" parent="."]
+custom_minimum_size = Vector2(400, 80)
+layout_mode = 0
+offset_left = 32.0
+offset_top = 960.0
+offset_right = 432.0
+offset_bottom = 1040.0
+theme_override_font_sizes/font_size = 24
+text = "Standard Training (-15 EN, +3 FORM)"
+
+[node name="BackButton" type="Button" parent="."]
+custom_minimum_size = Vector2(360, 80)
+layout_mode = 0
+offset_left = 1528.0
+offset_top = 960.0
+offset_right = 1888.0
+offset_bottom = 1040.0
+theme_override_font_sizes/font_size = 24
+text = "← Back to Week View"

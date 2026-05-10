@@ -99,3 +99,68 @@ func get_calendar_label() -> String:
 	var day_name: String = DAY_NAMES[current_day - 1]
 	var slot_name: String = SLOT_NAMES[current_slot]
 	return "Week %d / %s / %s" % [current_week, day_name, slot_name]
+
+## Bumps an NPC's affinity by `delta`, clamped to 0..100. Returns the new value.
+## Per GDD §17.8 — affinity scale is a single 0..100 per NPC.
+func bump_npc_affinity(npc_id: String, delta: int) -> int:
+	if not npc_affinity.has(npc_id):
+		push_warning("[GameState] unknown NPC id: %s" % npc_id)
+		return -1
+	var current: int = int(npc_affinity[npc_id])
+	var new_value: int = clamp(current + delta, 0, 100)
+	npc_affinity[npc_id] = new_value
+	return new_value
+
+## Applies one "Standard Training" session: -15 Energy, +3 Form, +2 Coach affinity,
+## advance_slot. Returns a Dictionary describing the deltas so the UI can show a
+## summary toast. Per GDD §17.6 (effects table) — Standard Training row.
+##
+## If Energy < ENERGY_GATE the training is refused and an empty result is returned
+## with `refused = true` and `reason = "energy"`. Caller should branch on that.
+const STANDARD_TRAINING_ENERGY_COST: int = 15
+const STANDARD_TRAINING_FORM_GAIN: int = 3
+const STANDARD_TRAINING_COACH_AFFINITY: int = 2
+const STANDARD_TRAINING_ENERGY_GATE: int = 20
+
+func apply_standard_training() -> Dictionary:
+	if energy < STANDARD_TRAINING_ENERGY_GATE:
+		return {
+			"refused": true,
+			"reason": "energy",
+			"energy_before": energy,
+			"energy_gate": STANDARD_TRAINING_ENERGY_GATE,
+		}
+	var energy_before: int = energy
+	var form_before: int = form
+	var coach_before: int = int(npc_affinity.get("stephen_walsh", 0))
+	energy = clamp(energy - STANDARD_TRAINING_ENERGY_COST, 0, 100)
+	form = clamp(form + STANDARD_TRAINING_FORM_GAIN, 0, 100)
+	var coach_after: int = bump_npc_affinity("stephen_walsh", STANDARD_TRAINING_COACH_AFFINITY)
+	advance_slot()
+	return {
+		"refused": false,
+		"energy_before": energy_before,
+		"energy_after": energy,
+		"energy_delta": energy - energy_before,
+		"form_before": form_before,
+		"form_after": form,
+		"form_delta": form - form_before,
+		"coach_affinity_before": coach_before,
+		"coach_affinity_after": coach_after,
+		"coach_affinity_delta": coach_after - coach_before,
+	}
+
+## Returns one of three Coach (Stephen Walsh) lines based on player Form.
+## Hardcoded English placeholder text for the vertical slice — Month 4 will
+## ship localised dialogue with branching reply options (per GDD §17.8.2).
+func get_coach_line_for_form(player_form: int) -> String:
+	if player_form >= 80:
+		return "Walsh: \"Sharp work, Carter. Keep it up — you're earning that #10 shirt.\""
+	elif player_form >= 60:
+		return "Walsh: \"Decent session. We can build on that.\""
+	else:
+		return "Walsh: \"You need to focus. The match doesn't wait for excuses.\""
+
+## Refusal line when player tries to train below the Energy gate.
+func get_coach_refusal_line() -> String:
+	return "Walsh: \"You look knackered. Go get some rest, son — come back fresh.\""

@@ -1,0 +1,51 @@
+# Auto-detect text files and normalize line endings
+* text=auto eol=lf
+
+# Godot text files (explicit)
+*.gd text eol=lf
+*.tscn text eol=lf
+*.tres text eol=lf
+*.cfg text eol=lf
+*.import text eol=lf
+*.gdshader text eol=lf
+project.godot text eol=lf
+
+# Documentation
+*.md text eol=lf
+*.txt text eol=lf
+
+# Binary art assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.bmp binary
+*.tga binary
+*.webp binary
+*.ico binary
+
+# Aseprite working files (kept binary; export PNGs for actual use in engine)
+*.aseprite binary
+
+# 3D
+*.fbx binary
+*.obj binary
+*.dae binary
+*.gltf binary
+*.glb binary
+
+# Audio
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.flac binary
+
+# Video
+*.mp4 binary
+*.mov binary
+*.webm binary
+
+# Future LFS targets (uncomment when git lfs is enabled):
+# *.png filter=lfs diff=lfs merge=lfs -text
+# *.wav filter=lfs diff=lfs merge=lfs -text
+# *.ogg filter=lfs diff=lfs merge=lfs -text

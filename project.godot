@@ -1,0 +1,30 @@
+; Engine configuration file.
+; The Number 10 — solo-dev football life simulator
+; v0.1.0 — Month 1 Foundation
+
+config_version=5
+
+[application]
+
+config/name="The Number 10"
+config/description="Football life simulator. Solo MVP v0.1.0 (Month 1 — Foundation)."
+run/main_scene="res://scenes/main_menu.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[autoload]
+
+GameState="*res://scripts/game_state.gd"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.121569, 0.0784314, 0.0470588, 1)
